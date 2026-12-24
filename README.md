@@ -16,7 +16,7 @@ Add these in **AI Studio Secrets** (or **GitHub Repository Secrets** for CI buil
 | `RAZORPAY_KEY_ID` | Public Razorpay Key ID (`rzp_test_...` or `rzp_live_...`) — keep Key Secret strictly on your backend server |
 | `GOOGLE_SERVICES_JSON` | Optional (GitHub Actions only): full contents of `app/google-services.json` if not committed |
 
-## Build APK via GitHub Actions
+ Build APK via GitHub Actions
 
 1. Push this repository to GitHub.
 2. Open the **Actions** tab and run **Android APK Build** (also runs automatically on every push to `main`).
