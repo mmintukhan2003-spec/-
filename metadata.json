@@ -1,0 +1,6 @@
+{
+  "name": "RUMIVO",
+  "description": "Royal Blue and Gold Social Voice Party App with 24/7 Official Board, real-time AI language transfer, tiered gifts, 5-tier rockets, VIP 1-12, CP system, INR UPI recharge, and Master Super Admin and Host/Agency panels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

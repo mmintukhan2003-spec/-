@@ -1,0 +1,20 @@
+{
+  "name": "rumivo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RUMIVO - Royal Blue and Gold Social Voice Party Android Application (Kotlin & Jetpack Compose)",
+  "scripts": {
+    "build": "./gradlew :app:assembleDebug",
+    "apk": "./gradlew :app:assembleDebug",
+    "build:apk": "./gradlew :app:assembleDebug",
+    "build:release": "./gradlew :app:assembleRelease",
+    "build:aab": "./gradlew :app:bundleRelease",
+    "start": "./gradlew :app:assembleDebug",
+    "dev": "./gradlew :app:assembleDebug",
+    "test": "./gradlew :app:testDebugUnitTest",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-rumivo \"node --test firestore.test.js\"",
+    "lint": "./gradlew :app:lintDebug"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,109 @@
+name: Android APK Build
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare debug keystore
+        run: |
+          if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Generate .env from GitHub Secrets (fallback to .env.example)
+        env:
+          ZEGO_APP_ID: ${{ secrets.ZEGO_APP_ID }}
+          ZEGO_APP_SIGN: ${{ secrets.ZEGO_APP_SIGN }}
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+        run: |
+          cp .env.example .env
+          if [ -n "$ZEGO_APP_ID" ]; then
+            sed -i "s|^ZEGO_APP_ID=.*|ZEGO_APP_ID=$ZEGO_APP_ID|" .env
+          fi
+          if [ -n "$ZEGO_APP_SIGN" ]; then
+            sed -i "s|^ZEGO_APP_SIGN=.*|ZEGO_APP_SIGN=$ZEGO_APP_SIGN|" .env
+          fi
+          if [ -n "$RAZORPAY_KEY_ID" ]; then
+            sed -i "s|^RAZORPAY_KEY_ID=.*|RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID|" .env
+          fi
+
+      - name: Restore google-services.json from secret if missing
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RUMIVO-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk RUMIVO-debug.apk
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            TITLE="RUMIVO ${TAG}"
+            EXTRA_ARGS=""
+          else
+            TAG="rumivo-debug-latest"
+            TITLE="RUMIVO Latest Debug Build (#${GITHUB_RUN_NUMBER})"
+            EXTRA_ARGS="--prerelease"
+          fi
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" RUMIVO-debug.apk --clobber
+            gh release edit "${TAG}" --title "${TITLE}" --notes "Automated Android APK build from commit ${GITHUB_SHA}." --target "${GITHUB_SHA}"
+          else
+            gh release create "${TAG}" RUMIVO-debug.apk \
+              --target "${GITHUB_SHA}" \
+              --title "${TITLE}" \
+              --notes "Automated Android APK build from commit ${GITHUB_SHA}." \
+              ${EXTRA_ARGS}
+          fi
+

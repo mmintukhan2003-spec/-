@@ -1,0 +1,429 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated RUMIVO user wallet, VIP 1-12 status, account level, frames, and progression.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "digitalId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string" },
+        "accountLanguage": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "animatedGifAvatarUrl": { "type": "string" },
+        "coins": { "type": "integer" },
+        "cumulativeRechargeInr": { "type": "integer" },
+        "playedCoinGame": { "type": "boolean" },
+        "gamerTag": { "type": "boolean" },
+        "accountLevel": { "type": "integer" },
+        "vipLevel": { "type": "integer" },
+        "vipExpiresAtMs": { "type": "integer" },
+        "activeFrameId": { "type": "string" },
+        "customNameFrameText": { "type": "string" },
+        "ownedFrames": { "type": "array" },
+        "banned": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["USER", "HOST", "AGENCY_OWNER", "SUPER_ADMIN"] },
+        "agencyId": { "type": "string" },
+        "cpPartnerUid": { "type": "string" },
+        "cpPartnerName": { "type": "string" },
+        "cpLevel": { "type": "integer" },
+        "firstEntryCompleted": { "type": "boolean" },
+        "pkCards": { "type": "integer" },
+        "dailyGiftEarnings": { "type": "integer" },
+        "monthlyGiftEarnings": { "type": "integer" },
+        "activeShiftHours": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "digitalId", "displayName", "country", "accountLanguage", "coins", "accountLevel", "vipLevel", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly owner-isolated PII such as phone number, email, and login provider.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "loginProvider": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "loginProvider", "updatedAt"]
+    },
+    "DirectoryProfile": {
+      "title": "DirectoryProfile",
+      "description": "Public-safe user profile card without PII for Digital ID lookup, CP proposals, and room avatars.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "digitalId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string" },
+        "accountLanguage": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "animatedGifAvatarUrl": { "type": "string" },
+        "vipLevel": { "type": "integer" },
+        "accountLevel": { "type": "integer" },
+        "gamerTag": { "type": "boolean" },
+        "activeFrameId": { "type": "string" },
+        "customNameFrameText": { "type": "string" },
+        "cpPartnerUid": { "type": "string" },
+        "cpPartnerName": { "type": "string" },
+        "cpLevel": { "type": "integer" },
+        "banned": { "type": "boolean" },
+        "role": { "type": "string" },
+        "agencyId": { "type": "string" },
+        "publicVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "digitalId", "displayName", "publicVisible", "updatedAt"]
+    },
+    "VoiceRoom": {
+      "title": "VoiceRoom",
+      "description": "Social voice party room with activation state, Public/Unpublic switch, resizable seats, Couple Mode, and 5-tier Rocket pool.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerDigitalId": { "type": "string" },
+        "title": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "officialBoard": { "type": "boolean" },
+        "publicRoom": { "type": "boolean" },
+        "liveActive": { "type": "boolean" },
+        "activeHostOrAdminUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "roomLevel": { "type": "integer" },
+        "roomExp": { "type": "integer" },
+        "seatCount": { "type": "integer" },
+        "coupleModeEnabled": { "type": "boolean" },
+        "themeId": { "type": "string" },
+        "passwordPin": { "type": "string" },
+        "youtubeTitle": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "musicPlaying": { "type": "boolean" },
+        "rocketPoolCoins": { "type": "integer" },
+        "rocketTier": { "type": "integer" },
+        "rocketActiveUntilMs": { "type": "integer" },
+        "rocketLauncherName": { "type": "string" },
+        "rocketCaughtUids": { "type": "array" },
+        "seats": { "type": "array" },
+        "micQueueUids": { "type": "array" },
+        "listenerCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "officialBoard", "publicRoom", "liveActive", "roomLevel", "seatCount", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Room chat message or live voice transcript automatically translated into each listener's Account Language.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderVipLevel": { "type": "integer" },
+        "senderAccountLevel": { "type": "integer" },
+        "senderGamerTag": { "type": "boolean" },
+        "originalText": { "type": "string" },
+        "sourceLanguage": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "voiceTranscript": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderUid", "senderName", "originalText", "sourceLanguage", "createdAt"]
+    },
+    "GlobalBroadcast": {
+      "title": "GlobalBroadcast",
+      "description": "All-room 6-second golden announcement banner triggered by 5M+ Coin Mega Gifts.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "giftName": { "type": "string" },
+        "giftCoins": { "type": "integer" },
+        "roomTitle": { "type": "string" },
+        "activeBroadcast": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "giftName", "giftCoins", "activeBroadcast", "createdAt"]
+    },
+    "CpProposal": {
+      "title": "CpProposal",
+      "description": "Interactive Couple (CP) proposal card with 24-hour 100% auto-refund protection.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderDigitalId": { "type": "string" },
+        "receiverUid": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "receiverDigitalId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "ringName": { "type": "string" },
+        "ringCostCoins": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED", "REFUNDED"] },
+        "expiresAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "receiverUid", "participantUids", "ringCostCoins", "status", "expiresAtMs", "createdAt", "updatedAt"]
+    },
+    "CpBreakupArchive": {
+      "title": "CpBreakupArchive",
+      "description": "72-hour CP Level recovery snapshot saved upon breakup.",
+      "type": "object",
+      "properties": {
+        "pairKey": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "savedLevel": { "type": "integer" },
+        "expiresAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pairKey", "participantUids", "savedLevel", "expiresAtMs", "createdAt", "updatedAt"]
+    },
+    "InboxMessage": {
+      "title": "InboxMessage",
+      "description": "Private chat message, CP proposal card notification, or System Inbox receipt.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderDigitalId": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "category": { "type": "string", "enum": ["PRIVATE", "CP_PROPOSAL", "SYSTEM_RECEIPT"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "proposalId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "coinsDelta": { "type": "integer" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "recipientUid", "participantUids", "category", "title", "body", "readFlag", "createdAt", "updatedAt"]
+    },
+    "MomentPost": {
+      "title": "MomentPost",
+      "description": "Community feed post in the Moments tab.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorDigitalId": { "type": "string" },
+        "authorVipLevel": { "type": "integer" },
+        "authorAccountLevel": { "type": "integer" },
+        "authorGamerTag": { "type": "boolean" },
+        "authorFrameId": { "type": "string" },
+        "caption": { "type": "string" },
+        "imageUri": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "likedByUids": { "type": "array" },
+        "publicPost": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "caption", "publicPost", "likesCount", "createdAt", "updatedAt"]
+    },
+    "Agency": {
+      "title": "Agency",
+      "description": "Host talent agency profile, linked hosts, shift hours, and targets.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "agencyName": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "hostUids": { "type": "array" },
+        "hostRecords": { "type": "array" },
+        "publicListing": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "agencyName", "approved", "publicListing", "createdAt", "updatedAt"]
+    },
+    "HostRequest": {
+      "title": "HostRequest",
+      "description": "Host request to Master Super Admin for custom frames or room promotions.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostDigitalId": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["CUSTOM_FRAME", "ROOM_PROMOTION", "AGENCY_APPROVAL"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "hostName", "requestType", "details", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Public platform configuration such as Owner Merchant UPI ID and Official Board settings.",
+      "type": "object",
+      "properties": {
+        "ownerUpiId": { "type": "string" },
+        "ownerMerchantName": { "type": "string" },
+        "officialBoardTitle": { "type": "string" },
+        "welcomeCoins": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUpiId", "ownerMerchantName", "updatedAt"]
+    },
+    "PlatformTreasury": {
+      "title": "PlatformTreasury",
+      "description": "Owner-exclusive 100% INR recharge ledger and 25% Company Rocket Vault tracker.",
+      "type": "object",
+      "properties": {
+        "totalInrRevenue": { "type": "integer" },
+        "companyRocketVaultCoins": { "type": "integer" },
+        "totalRechargesCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalInrRevenue", "companyRocketVaultCoins", "totalRechargesCount", "updatedAt"]
+    },
+    "FollowRecord": {
+      "title": "FollowRecord",
+      "description": "User-to-user follow relationship.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetDigitalId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "targetUid", "createdAt"]
+    },
+    "BlockedUserRecord": {
+      "title": "BlockedUserRecord",
+      "description": "Owner-isolated list of blocked user IDs.",
+      "type": "object",
+      "properties": {
+        "blockerUid": { "type": "string" },
+        "blockedUid": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerUid", "blockedUid", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Moderation report filed against a user, voice room, or moment post.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "ROOM", "MOMENT"] },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "reason": { "type": "string", "enum": ["SPAM", "HARASSMENT", "INAPPROPRIATE", "SCAM", "OTHER"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "RechargeRequest": {
+      "title": "RechargeRequest",
+      "description": "Manual UPI UTR verification request awaiting Super Admin approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "digitalId": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageLabel": { "type": "string" },
+        "inrAmount": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "utrNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "inrAmount", "coins", "utrNumber", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner/Admin-scoped user account state."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly owner-only PII subcollection."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryProfile" },
+      "description": "Public-safe user card for Digital ID lookup and social display."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/VoiceRoom" },
+      "description": "Voice party rooms including the pinned 24/7 Official Board."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Live room chat and spoken voice transcripts."
+    },
+    "/globalBroadcasts/{eventId}": {
+      "schema": { "$ref": "#/entities/GlobalBroadcast" },
+      "description": "All-room 6-second Mega Gift golden broadcast events."
+    },
+    "/cpProposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/CpProposal" },
+      "description": "Couple proposals with inbox approval and 24-hour refund tracking."
+    },
+    "/cpBreakupArchives/{pairKey}": {
+      "schema": { "$ref": "#/entities/CpBreakupArchive" },
+      "description": "72-hour CP level recovery archive."
+    },
+    "/inboxMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/InboxMessage" },
+      "description": "Private chats, CP cards, and system receipts."
+    },
+    "/moments/{postId}": {
+      "schema": { "$ref": "#/entities/MomentPost" },
+      "description": "Community feed posts."
+    },
+    "/agencies/{agencyId}": {
+      "schema": { "$ref": "#/entities/Agency" },
+      "description": "Host agencies and shift tracking."
+    },
+    "/hostRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/HostRequest" },
+      "description": "Host requests to Master Super Admin."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfig" },
+      "description": "Owner merchant UPI config and Official Board metadata."
+    },
+    "/platformLedger/{ledgerId}": {
+      "schema": { "$ref": "#/entities/PlatformTreasury" },
+      "description": "100% INR earnings and 25% Company Rocket Vault treasury."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRecord" },
+      "description": "Public follow edges between members."
+    },
+    "/blockedUsers/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockedUserRecord" },
+      "description": "Owner-isolated blocked users list."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SafetyReport" },
+      "description": "Safety moderation reports reviewed by Super Admin."
+    },
+    "/rechargeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/RechargeRequest" },
+      "description": "Manual UPI UTR recharge requests reviewed by Super Admin."
+    }
+  }
+}
+
